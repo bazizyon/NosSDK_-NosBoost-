@@ -1,5 +1,6 @@
 #pragma once
-#include <thread>
+#include <utility>
+#include "GameClass.h"
 #include "TObject.h"
 #pragma pack(push, 1)
 
@@ -14,7 +15,7 @@ struct TList : TObject {
 
     [[nodiscard]] TList() : TList(1)
     {}
-    [[nodiscard]] explicit TList(const uint32_t Capacity) : TObject(0x47A634), count(0), capacity(Capacity) {
+    [[nodiscard]] explicit TList(const uint32_t Capacity) : TObject(GameClass::SelfSlot("TLBSWidgetList")), count(0), capacity(Capacity) {
         list = static_cast<T*>(malloc(capacity * sizeof(T)));
     }
     void clear() {
