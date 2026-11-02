@@ -1,28 +1,22 @@
 #pragma once
 #include "DelphiShortString.h"
 #include "TEWControlWidgetEX.h"
+#ifndef NOMINMAX
 #define NOMINMAX
+#endif
 #include <windows.h>
 #include <oleauto.h>
 #pragma pack(push, 1)
 
-inline void WStrAsg_call(void* dest, void* src) {
-    __asm {
-        mov eax, dest
-        mov edx, src
-        mov ecx, 0x00405980   // load address into register
-        call ecx              // call via register
-    }
-}
-
-// TODO: dont call a fixed adress but find it in runtime
-
 inline void SetWideString(void* destVar, const wchar_t* text)
 {
-    BSTR b = SysAllocString(text);
-    if (!b) return;
-
-    WStrAsg_call(destVar, b);
+    BSTR& Dest = *static_cast<BSTR*>(destVar);
+    if (!text || !*text) {
+        SysFreeString(Dest);
+        Dest = nullptr;
+        return;
+    }
+    SysReAllocString(&Dest, text);
 }
 
 struct TEWLabel : TEWControlWidgetEX {
