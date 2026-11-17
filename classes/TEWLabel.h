@@ -1,6 +1,7 @@
 #pragma once
 #include "DelphiShortString.h"
 #include "TEWControlWidgetEX.h"
+#include "TextAlign.h"
 #ifndef NOMINMAX
 #define NOMINMAX
 #endif
@@ -45,7 +46,7 @@ struct TEWLabel : TEWControlWidgetEX {
         , shadowStyle(255)
         , textColor(255, 255, 255, 255)
         , shadowColor(255, 0, 0, 0)
-        , textAlignment(3)
+        , textAlignment(TextAlign::Center)
         , xPosition(1)
         , yPosition(6)
         , pxPerLine(98)
