@@ -4,11 +4,13 @@
 #pragma pack(push, 1)
 
 struct TEWGraphicButtonWidget : TEWCustomButtonWidget {
-    char unknown_e0[4];        // 0xE0
+    uint8_t toggles;           // 0xE0
+    char unknown_e1[3];        // 0xE1
     explicit TEWGraphicButtonWidget(const uintptr_t vTable)
         : TEWCustomButtonWidget(vTable)
     {
-        memset(unknown_e0, 0, sizeof(unknown_e0));
+        toggles = 0;
+        memset(unknown_e1, 0, sizeof(unknown_e1));
     }
 
     static constexpr auto ClassName = "TEWGraphicButtonWidget";

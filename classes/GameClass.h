@@ -11,6 +11,11 @@
 #include <unordered_map>
 
 namespace GameClass {
+    constexpr ptrdiff_t VmtSelf = -0x4C;
+    constexpr ptrdiff_t VmtClassName = -0x2C;
+    constexpr ptrdiff_t VmtInstanceSize = -0x28;
+    constexpr ptrdiff_t VmtParent = -0x24;
+
     inline uintptr_t FindVTable(const char* Name) {
         const auto Base = reinterpret_cast<uintptr_t>(GetModuleHandleA(nullptr));
         const auto* Dos = reinterpret_cast<const IMAGE_DOS_HEADER*>(Base);

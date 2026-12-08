@@ -4,7 +4,11 @@
 #pragma pack(push, 1)
 
 struct TLBSCamera : TObject {
-    char pad_0004[736]; //0x0004
+    char pad_0004[0xD0]; //0x0004
+    float up[3]; //0x00D4
+    char pad_00E0[0x24]; //0x00E0
+    float viewProjection[16]; //0x0104
+    char pad_0144[0x1A0]; //0x0144
     uint32_t TLBSPosDamperPtr; //0x02E4
     TLBSRotDamper* HorizontalRotDamper; //0x02E8
     TLBSRotDamper* VerticalRotDamper; //0x02EC

@@ -11,7 +11,7 @@ struct TSceneManager : TObject {
     uint32_t npcListPtr;            // 0x0C
     uint32_t itemListPtr;           // 0x10
     uint32_t unknownPtr1;           // 0x14
-    uint32_t unknownPtr2;           // 0x18
+    uint32_t groundItemListPtr;     // 0x18
     uint32_t unknownPtr3;           // 0x1C
     MapGrid* mapGrid;               // 0x20
     uint32_t totalFrameCount;       // 0x24
@@ -19,7 +19,9 @@ struct TSceneManager : TObject {
     char pad_0025[3];               // 0x29
     int32_t playerID;               // 0x2C
     TMapPlayerObj* mapPlayerObjPtr; // 0x30
-    char pad_0034[32];              // 0x34
+    uint32_t rotateInput;           // 0x34
+    uint32_t rotateInputLast;       // 0x38
+    char pad_003C[24];              // 0x3C
     int16_t targetSkillX;           // 0x54
     int16_t targetSkillY;           // 0x56
     char pad_0058[20];              // 0x58

@@ -9,10 +9,12 @@ struct TNTIconViewer : TEWControlWidgetEX {
     float size;                 // 0x74
     bool verticallyAligned;     // 0x78 it aligns vertically but weird
     bool animated;              // 0x79
-    char unknown1[1];           // 0x7A
+    uint8_t frameDelay;         // 0x7A
     uint8_t morphAction;        // 0x7B sitting, sleeping, etc, for sp's, 8 is for running
     uint16_t morphVNUM;         // 0x7C
-    char pad[44];               // 0x7E
+    uint32_t lightColors[4];    // 0x7E
+    float lightLevel;           // 0x8E
+    char pad[24];               // 0x92
     char unknown3[6];           // 0xAA
     uint16_t unknown;           // 0xB0
     uint8_t spGender;           // 0xB2 0 for female 128 for male
@@ -33,7 +35,9 @@ struct TNTIconViewer : TEWControlWidgetEX {
         , spIndex(11)
     {
         std::memset(unknown0, 0, sizeof(unknown0));
-        std::memset(unknown1, 0, sizeof(unknown1));
+        frameDelay = 0;
+        std::memset(lightColors, 0, sizeof(lightColors));
+        lightLevel = 0;
         std::memset(pad, 0, sizeof(pad));
         std::memset(unknown3, 0, sizeof(unknown3));
 

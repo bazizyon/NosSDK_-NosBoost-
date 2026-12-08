@@ -13,7 +13,7 @@ struct TEWCustomFormWidget : TEWCustomPanelWidget {
     uint16_t widthMinusDragClickX;  // 0xBB I guess this exists to make scaling logic easier?
     uint16_t heightMinusDragClickY; // 0xBD
     char pad2;                      // 0xBF
-    TLBSWidget* freakyPointer;      // 0xC0 If you set this to non-zero it breaks itself , if it points to a widget it breaks the widget
+    TLBSWidget* freakyPointer;      // 0xC0
 
     static constexpr auto ClassName = "TEWCustomFormWidget";
     static constexpr uint32_t ExpectedSize = 0xC4;
